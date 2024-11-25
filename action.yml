@@ -1,15 +1,17 @@
 name: Set Default Package Versions
-description: 'Set default versions for CumulusCI and sfdx'
+description: 'Set default versions for CumulusCI and sf cli'
 inputs:
   cumulusci-version:
     description: The desired CumulusCI version, or no value for the default
-  sfdx-version:
-    description: The desired SFDX version, or no value for the default
+  sf-version:
+    description: The desired sf CLI version, or no value for the default
 outputs:
   cumulusci-version:
+    description: The desired CumulusCI version, or no value for the default
     value: '${{ steps.store.outputs.cumulusci-version }}'
-  sfdx-version: 
-    value: '${{ steps.store.outputs.sfdx-version }}'
+  sf-version: 
+    description: The desired sf CLI version, or no value for the default
+    value: '${{ steps.store.outputs.sf-version }}'
 runs:
     using: "composite"
     steps:
@@ -17,7 +19,7 @@ runs:
         id: store
         run: |
           VERSION='${{ inputs.cumulusci-version }}'
-          echo "::set-output name=cumulusci-version::${VERSION:-3.75.1}"
-          VERSION='${{ inputs.sfdx-version }}'
-          echo "::set-output name=sfdx-version::${VERSION:-7.154}"
+          echo "::set-output name=cumulusci-version::${VERSION:-4.0.1}"
+          VERSION='${{ inputs.sf-version }}'
+          echo "::set-output name=sf-version::${VERSION:-2.67.7}"
         shell: bash

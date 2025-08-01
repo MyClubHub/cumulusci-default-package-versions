@@ -19,7 +19,7 @@ runs:
         id: store
         run: |
           VERSION='${{ inputs.cumulusci-version }}'
-          echo "::set-output name=cumulusci-version::${VERSION:-4.0.1}"
+          echo "::set-output name=cumulusci-version::${VERSION:-4.3.0}"
           VERSION='${{ inputs.sf-version }}'
           echo "::set-output name=sf-version::${VERSION:-2.67.7}"
         shell: bash
